@@ -1,4 +1,5 @@
-import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart' hide None;
+import 'package:dartz/dartz.dart' as dz show None;
 
 /// Rust-style Option constructors. Use [Some] and [None] instead of [some] and [none].
 /// [None] is assignable to any [Option<T>] (like Rust).
@@ -7,7 +8,10 @@ import 'package:dartz/dartz.dart';
 Option<T> Some<T>(T value) => some(value);
 
 /// [Option] with no value (Rust: `None`). Assignable to any [Option<T>].
-Option<Never> get None => none();
+///
+/// Const-constructable so it can be used as a default parameter or inside
+/// `const` constructors (e.g. `const Foo(opt: None)`).
+const Option<Never> None = dz.None<Never>();
 
 /// Rust-style Either/Result constructors. Use [Ok] and [Err] instead of [Right] and [Left].
 /// [Ok] and [Err] are assignable to any [Either<L, R>] (like Rust).
